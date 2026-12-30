@@ -1,7 +1,6 @@
 // Tangkapan layar dari beberapa sudut: node tests/shots.mjs [nama ...]
-import { chromium } from 'playwright-core';
+import { launch } from './browser.mjs';
 import { mkdirSync } from 'node:fs';
-import { homedir } from 'node:os';
 const VIEWS = {
   utama: [[5.3, 1.25, 4.3], [0, 0.62, 0], 32], lembah: [[-5.5, 1.5, 5.2], [0, 0.6, 0], 34], tebing: [[4.6, 1.6, -5.2], [0, 0.6, 0], 36], dari_belakang: [[-6.8, 1.4, 1.6], [0, 0.7, 0], 34], luas: [[14, 5, 13], [-4, 1, 0], 50],
   depan34: [[5.2, 1.3, 4.1], [0, 0.55, 0], 23], belakang34: [[-5.2, 1.7, 4.1], [0, 0.55, 0], 23], samping: [[0, 0.7, 24], [0, 0.66, 0], 6], depan: [[24, 0.7, 0], [0, 0.66, 0], 6],
@@ -15,7 +14,7 @@ const VIEWS = {
 };
 const want = process.argv.slice(2);
 mkdirSync('.shots', { recursive: true });
-const b = await chromium.launch({ executablePath: `${homedir()}/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome`, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const b = await launch();
 const page = await b.newPage({ viewport: { width: 1200, height: 675 } });
 page.on('console', (m) => ['error', 'warning'].includes(m.type()) && !/GPU stall|swiftshader/i.test(m.text()) && console.log(m.type(), m.text().slice(0, 400)));
 page.on('pageerror', (e) => console.log('PAGEERROR', e.message));

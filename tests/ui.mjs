@@ -1,11 +1,10 @@
 // Uji interaksi di browser: node tests/ui.mjs [lebar|ponsel|tanpa-webgl]. Butuh server di port 5186.
-import { chromium } from 'playwright-core';
+import { launch } from './browser.mjs';
 import { mkdirSync } from 'node:fs';
-import { homedir } from 'node:os';
 const phone = process.argv[2] === 'ponsel';
 const size = phone ? { width: 390, height: 844 } : { width: 1440, height: 810 };
 mkdirSync('.shots', { recursive: true });
-const b = await chromium.launch({ executablePath: `${homedir()}/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome`, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const b = await launch();
 // Gerak dikurangi supaya setiap langkah langsung selesai di perender perangkat lunak.
 const page = await b.newPage({ viewport: size, reducedMotion: 'reduce', hasTouch: phone });
 const errors = [];

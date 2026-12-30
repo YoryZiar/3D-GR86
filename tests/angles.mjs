@@ -1,12 +1,11 @@
 // Enam sudut, utuh dan terurai, disusun menjadi satu lembar: node tests/angles.mjs [lebar|ponsel]. Butuh server di port 5186.
-import { chromium } from 'playwright-core';
+import { launch } from './browser.mjs';
 import { mkdirSync } from 'node:fs';
-import { homedir } from 'node:os';
 const phone = process.argv[2] === 'ponsel';
 const size = phone ? { width: 390, height: 844 } : { width: 1440, height: 810 };
 const ANGLES = { depan34: [5.3, 1.6, 4.3], samping: [0.4, 1.3, 7], belakang34: [-5.4, 1.8, 4], belakang: [-7, 1.5, 0.3], kiri: [4.4, 2.2, -5.4], atas: [2.5, 6.5, 2.5] };
 mkdirSync('.shots', { recursive: true });
-const b = await chromium.launch({ executablePath: `${homedir()}/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome`, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const b = await launch();
 const page = await b.newPage({ viewport: size, reducedMotion: 'reduce', hasTouch: phone });
 const errors = [];
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text().slice(0, 300)));

@@ -1,9 +1,8 @@
 // Uji akses dan tata letak: node tests/akses.mjs. Butuh server di port 5186.
-import { chromium } from 'playwright-core';
+import { launch } from './browser.mjs';
 import { mkdirSync } from 'node:fs';
-import { homedir } from 'node:os';
 mkdirSync('.shots', { recursive: true });
-const b = await chromium.launch({ executablePath: `${homedir()}/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome`, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const b = await launch();
 let bad = 0;
 const ok = (name, pass, more = '') => { if (!pass) bad++; console.log(pass ? 'LOLOS' : 'GAGAL', name, more); };
 const open = async (options) => {

@@ -51,11 +51,14 @@ Uji geometri, data part, dan anggaran segitiga:
 pnpm test
 ```
 
-Uji browser membutuhkan Chromium dan server di port 5186. Lokasi Chromium masih ditulis tetap di setiap skrip: `~/.cache/ms-playwright/chromium-1248`. Kalau Chromium Anda ada di tempat lain, ubah nilai `executablePath` di skrip yang dijalankan.
+Uji browser membutuhkan Chromium dan server di port 5186. Pasang Chromium dari Playwright sekali saja, lalu nyalakan servernya:
 
 ```bash
+pnpm exec playwright-core install chromium
 pnpm dev --port 5186 --strictPort
 ```
+
+Skrip mencari Chromium milik Playwright secara otomatis. Untuk memakai Chrome atau Chromium lain, isi `CHROMIUM_PATH` dengan lokasi programnya.
 
 Lalu di terminal lain:
 
