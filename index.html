@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1b1722" />
+    <meta name="description" content="Toyota GR86 dalam 3D yang bisa diputar, diurai, dan dipelajari part demi part." />
+    <title>GR86, dibongkar di touge</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>GR86</h1>
+        <p>Coupe Toyota ZN8, dibongkar part demi part.</p>
+        <p id="tidak-resmi">Karya penggemar, tidak resmi</p>
+      </div>
+      <button type="button" id="buka-daftar" aria-expanded="false" aria-controls="laci" inert>Daftar part</button>
+    </header>
+
+    <main id="panggung">
+      <div id="status" role="status">
+        <p id="status-teks">Menyiapkan halaman</p>
+      </div>
+      <p id="petunjuk" hidden></p>
+      <aside id="detail" aria-labelledby="detail-nama" hidden>
+        <p id="detail-sistem"></p>
+        <h2 id="detail-nama" tabindex="-1" aria-live="polite"></h2>
+        <button type="button" id="detail-tutup">Tutup</button>
+        <p id="detail-fungsi"></p>
+        <dl id="detail-fakta"></dl>
+      </aside>
+    </main>
+
+    <nav id="laci" aria-label="Daftar part" inert>
+      <fieldset id="sistem"><legend>Tampilkan sistem</legend></fieldset>
+      <div id="daftar" role="group" aria-label="Part, pindah dengan panah atas dan bawah"></div>
+      <p id="catatan">Proyek penggemar, tidak berafiliasi dengan Toyota. Seluruh model 3D dibuat sendiri sebagai interpretasi, bukan replika teknis.</p>
+    </nav>
+
+    <section id="kendali" aria-label="Kendali mobil" inert>
+      <div class="urai">
+        <label for="urai">Tingkat urai <output id="urai-nilai" for="urai">0%</output></label>
+        <input type="range" id="urai" min="0" max="100" value="0" />
+        <button type="button" id="ubah-urai">Urai</button>
+      </div>
+      <fieldset class="cat">
+        <legend>Warna bodi</legend>
+        <label><input type="radio" name="cat" value="merah" checked /><i style="--c: #b3121a"></i>Merah</label>
+        <label><input type="radio" name="cat" value="putih" /><i style="--c: #e9e7e1"></i>Putih</label>
+        <label><input type="radio" name="cat" value="abu" /><i style="--c: #5a6066"></i>Abu-abu</label>
+      </fieldset>
+    </section>
+    <noscript>Halaman ini membutuhkan JavaScript untuk menampilkan mobil 3D.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

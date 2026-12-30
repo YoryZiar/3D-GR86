@@ -1,0 +1,1 @@
+{ "version": "0.0.1", "configurations": [{ "name": "gr86", "runtimeExecutable": "pnpm", "runtimeArgs": ["dev", "--port", "5186", "--strictPort"], "port": 5186 }] }
